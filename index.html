@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plataforma de Curso - Módulos</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --sidebar-bg: #ffffff;
+      --text: #1e293b;
+      --border: #e2e8f0;
+      --done: #16a34a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    /* Menu Lateral */
+    aside {
+      width: 300px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .course-header h1 { font-size: 1.25rem; color: var(--primary); margin-bottom: 8px; }
+    .course-header p { font-size: 0.875rem; color: #64748b; margin-bottom: 20px; }
+
+    /* Barra de Progresso */
+    .progress-box { margin-bottom: 24px; }
+    .progress-label { font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .progress-bar { width: 100%; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--done); width: 0%; transition: width 0.3s ease; }
+
+    /* Lista de Módulos */
+    .module-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .module-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s;
+    }
+    .module-btn:hover { border-color: var(--primary); background: #eff6ff; }
+    .module-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .badge-done { font-size: 0.75rem; background: #dcfce7; color: var(--done); padding: 2px 6px; border-radius: 4px; font-weight: 700; display: none; }
+    .module-btn.completed .badge-done { display: inline-block; }
+    .module-btn.active.completed .badge-done { background: #fff; }
+
+    /* Área Principal */
+    main {
+      flex: 1;
+      padding: 24px 32px;
+      display: flex;
+      flex-direction: column;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .topbar h2 { font-size: 1.4rem; }
+
+    /* Container Responsivo 16:9 para o Canva */
+    .canva-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%; /* Proporção 16:9 */
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .canva-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+
+    /* Controles Inferiores */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 6px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--done); color: #fff; }
+
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      aside { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+  <aside>
+    <div>
+      <div class="course-header">
+        <h1>Nome do Curso</h1>
+        <p>Trilha de aprendizagem em módulos interativos.</p>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-label">
+          <span>Progresso</span>
+          <span id="progress-text">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <ul class="module-list" id="module-list"></ul>
+    </div>
+
+    <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 24px;">
+      Hospedado via GitHub Pages
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <h2 id="module-title">Carregando...</h2>
+      <button class="btn btn-success" id="btn-complete" onclick="toggleComplete()">✓ Marcar como concluído</button>
+    </div>
+
+    <div class="canva-wrapper">
+      <iframe id="canva-frame" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-outline" id="btn-prev" onclick="changeModule(-1)">← Módulo Anterior</button>
+      <button class="btn btn-primary" id="btn-next" onclick="changeModule(1)">Próximo Módulo →</button>
+    </div>
+  </main>
+
+  <script>
+    // CONFIGURAÇÃO DOS MÓDULOS (Substitua apenas os links embed do Canva)
+    const modulos = [
+      {
+        id: 0,
+        titulo: "Módulo 1: Apresentação",
+        canvaUrl: "COLE_AQUI_O_LINK_EMBED_DO_CANVA_MODULO_1"
+      },
+      {
+        id: 1,
+        titulo: "Módulo 2: Introdução",
+        canvaUrl: "COLE_AQUI_O_LINK_EMBED_DO_CANVA_MODULO_2"
+      },
+      {
+        id: 2,
+        titulo: "Módulo 3: Conclusão",
+        canvaUrl: "COLE_AQUI_O_LINK_EMBED_DO_CANVA_MODULO_3"
+      }
+    ];
+
+    let currentIndex = 0;
+    let completed = JSON.parse(localStorage.getItem('curso_progresso')) || [];
+
+    function renderSidebar() {
+      const list = document.getElementById('module-list');
+      list.innerHTML = '';
+
+      modulos.forEach((mod, index) => {
+        const isDone = completed.includes(mod.id);
+        const btn = document.createElement('button');
+        btn.className = `module-btn ${index === currentIndex ? 'active' : ''} ${isDone ? 'completed' : ''}`;
+        btn.onclick = () => loadModule(index);
+        btn.innerHTML = `
+          <span>${mod.titulo}</span>
+          <span class="badge-done">OK</span>
+        `;
+        list.appendChild(btn);
+      });
+
+      const percent = Math.round((completed.length / modulos.length) * 100);
+      document.getElementById('progress-text').innerText = `${percent}%`;
+      document.getElementById('progress-fill').style.width = `${percent}%`;
+    }
+
+    function loadModule(index) {
+      currentIndex = index;
+      const mod = modulos[index];
+      document.getElementById('module-title').innerText = mod.titulo;
+      document.getElementById('canva-frame').src = mod.canvaUrl;
+
+      document.getElementById('btn-prev').disabled = index === 0;
+      document.getElementById('btn-next').style.display = index === modulos.length - 1 ? 'none' : 'inline-block';
+
+      const isDone = completed.includes(mod.id);
+      const btnComplete = document.getElementById('btn-complete');
+      btnComplete.innerText = isDone ? '✓ Concluído' : 'Marcar como concluído';
+      btnComplete.style.opacity = isDone ? '0.8' : '1';
+
+      renderSidebar();
+    }
+
+    function toggleComplete() {
+      const id = modulos[currentIndex].id;
+      if (completed.includes(id)) {
+        completed = completed.filter(item => item !== id);
+      } else {
+        completed.push(id);
+      }
+      localStorage.setItem('curso_progresso', JSON.stringify(completed));
+      loadModule(currentIndex);
+    }
+
+    function changeModule(step) {
+      const next = currentIndex + step;
+      if (next >= 0 && next < modulos.length) {
+        loadModule(next);
+      }
+    }
+
+    loadModule(0);
+  </script>
+</body>
+</html>
