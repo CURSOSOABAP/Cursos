@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Plataforma de Curso - Módulos</title>
+  <title>Curso OAB/AP - Gestão Pós-Registro de Marcas no INPI</title>
   <style>
     :root {
-      --primary: #1e3a8a;
-      --primary-hover: #1d4ed8;
-      --bg: #f8fafc;
+      --oab-blue: #0f294a;
+      --oab-red: #991b1b;
+      --bg: #f1f5f9;
       --sidebar-bg: #ffffff;
       --text: #1e293b;
-      --border: #e2e8f0;
-      --done: #16a34a;
+      --border: #cbd5e1;
+      --done: #15803d;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
 
     body {
       display: flex;
@@ -24,9 +24,8 @@
       color: var(--text);
     }
 
-    /* Menu Lateral */
     aside {
-      width: 300px;
+      width: 320px;
       background: var(--sidebar-bg);
       border-right: 1px solid var(--border);
       padding: 24px;
@@ -35,16 +34,26 @@
       justify-content: space-between;
     }
 
-    .course-header h1 { font-size: 1.25rem; color: var(--primary); margin-bottom: 8px; }
-    .course-header p { font-size: 0.875rem; color: #64748b; margin-bottom: 20px; }
+    .inst-badge {
+      display: inline-block;
+      background: var(--oab-red);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
 
-    /* Barra de Progresso */
-    .progress-box { margin-bottom: 24px; }
-    .progress-label { font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .course-header h1 { font-size: 1.2rem; color: var(--oab-blue); line-height: 1.3; margin-bottom: 8px; }
+    .course-header p { font-size: 0.85rem; color: #475569; margin-bottom: 20px; line-height: 1.4; }
+
+    .progress-box { margin-bottom: 24px; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid var(--border); }
+    .progress-label { font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; display: flex; justify-content: space-between; color: var(--oab-blue); }
     .progress-bar { width: 100%; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
     .progress-fill { height: 100%; background: var(--done); width: 0%; transition: width 0.3s ease; }
 
-    /* Lista de Módulos */
     .module-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .module-btn {
       width: 100%;
@@ -54,26 +63,26 @@
       border-radius: 8px;
       background: #fff;
       cursor: pointer;
-      font-size: 0.95rem;
-      font-weight: 500;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: space-between;
       transition: all 0.2s;
     }
-    .module-btn:hover { border-color: var(--primary); background: #eff6ff; }
-    .module-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .badge-done { font-size: 0.75rem; background: #dcfce7; color: var(--done); padding: 2px 6px; border-radius: 4px; font-weight: 700; display: none; }
+    .module-btn:hover { border-color: var(--oab-blue); background: #eff6ff; }
+    .module-btn.active { background: var(--oab-blue); color: #fff; border-color: var(--oab-blue); }
+    .badge-done { font-size: 0.7rem; background: #dcfce7; color: var(--done); padding: 2px 6px; border-radius: 4px; font-weight: 700; display: none; }
     .module-btn.completed .badge-done { display: inline-block; }
-    .module-btn.active.completed .badge-done { background: #fff; }
+    .module-btn.active.completed .badge-done { background: #fff; color: var(--oab-blue); }
 
-    /* Área Principal */
     main {
       flex: 1;
       padding: 24px 32px;
       display: flex;
       flex-direction: column;
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -82,29 +91,99 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .topbar h2 { font-size: 1.4rem; }
+    .topbar h2 { font-size: 1.35rem; color: var(--oab-blue); }
 
-    /* Container Responsivo 16:9 para o Canva */
-    .canva-wrapper {
+    .presentation-stage {
       position: relative;
       width: 100%;
-      padding-top: 56.25%; /* Proporção 16:9 */
-      background: #000;
-      border-radius: 10px;
+      min-height: 460px;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(15, 41, 74, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     }
 
-    .canva-wrapper iframe {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      border: none;
+    .slide-header {
+      background: linear-gradient(90deg, var(--oab-blue) 0%, #1e40af 100%);
+      color: #fff;
+      padding: 18px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    /* Controles Inferiores */
+    .slide-tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; font-weight: 600; }
+    .slide-counter { font-size: 0.85rem; background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 99px; }
+
+    .slide-body {
+      padding: 36px 44px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slide-body h3 {
+      font-size: 1.65rem;
+      color: var(--oab-blue);
+      margin-bottom: 18px;
+      border-left: 5px solid var(--oab-red);
+      padding-left: 14px;
+    }
+
+    .slide-body p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #334155;
+      margin-bottom: 16px;
+    }
+
+    .slide-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .slide-list li {
+      background: #f8fafc;
+      border-left: 4px solid var(--oab-blue);
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    .slide-list li strong { color: var(--oab-blue); }
+
+    .legal-box {
+      margin-top: 16px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #78350f;
+    }
+
+    .slide-footer-nav {
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      padding: 14px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
     .controls {
       display: flex;
       justify-content: space-between;
@@ -119,16 +198,21 @@
       font-weight: 600;
       cursor: pointer;
       font-size: 0.9rem;
+      transition: 0.2s;
     }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-    .btn-outline:hover { background: #f1f5f9; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline:hover:not(:disabled) { background: #e2e8f0; }
+    .btn-primary { background: var(--oab-blue); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: #1e40af; }
+    .btn-slide { background: #e2e8f0; color: var(--oab-blue); padding: 8px 14px; font-size: 0.85rem; }
+    .btn-slide:hover:not(:disabled) { background: #cbd5e1; }
     .btn-success { background: var(--done); color: #fff; }
 
     @media (max-width: 768px) {
       body { flex-direction: column; }
       aside { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+      .slide-body { padding: 24px 20px; }
     }
   </style>
 </head>
@@ -137,13 +221,14 @@
   <aside>
     <div>
       <div class="course-header">
-        <h1>Nome do Curso</h1>
-        <p>Trilha de aprendizagem em módulos interativos.</p>
+        <span class="inst-badge">CAPACITAÇÃO ADVOCACIA • OAB/AP</span>
+        <h1>Etapas Posteriores ao Registro de Marca no INPI</h1>
+        <p>Prática jurídica de manutenção, vigilância, contratos e defesa de ativos marcários para advogados do Amapá.</p>
       </div>
 
       <div class="progress-box">
         <div class="progress-label">
-          <span>Progresso</span>
+          <span>Progresso do Curso</span>
           <span id="progress-text">0%</span>
         </div>
         <div class="progress-bar">
@@ -154,19 +239,31 @@
       <ul class="module-list" id="module-list"></ul>
     </div>
 
-    <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 24px;">
-      Hospedado via GitHub Pages
+    <div style="font-size: 0.75rem; color: #64748b; margin-top: 24px; line-height: 1.4;">
+      Base legal: Lei nº 9.279/1996 (LPI) e Manual de Marcas do INPI.<br>
+      Use as setas <strong>←</strong> e <strong>→</strong> do teclado para navegar nos slides.
     </div>
   </aside>
 
   <main>
     <div class="topbar">
       <h2 id="module-title">Carregando...</h2>
-      <button class="btn btn-success" id="btn-complete" onclick="toggleComplete()">✓ Marcar como concluído2</button>
+      <button class="btn btn-success" id="btn-complete" onclick="toggleComplete()">✓ Marcar módulo como concluído</button>
     </div>
 
-    <div class="canva-wrapper">
-      <iframe id="canva-frame" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>
+    <div class="presentation-stage">
+      <div class="slide-header">
+        <span class="slide-tag" id="slide-module-tag">MÓDULO 1</span>
+        <span class="slide-counter" id="slide-counter">Slide 1 de 3</span>
+      </div>
+
+      <div class="slide-body" id="slide-content"></div>
+
+      <div class="slide-footer-nav">
+        <button class="btn btn-slide" id="btn-slide-prev" onclick="changeSlide(-1)">◀ Slide Anterior</button>
+        <span style="font-size: 0.8rem; color: #64748b;">Apresentação Estática Interativa</span>
+        <button class="btn btn-slide" id="btn-slide-next" onclick="changeSlide(1)">Próximo Slide ▶</button>
+      </div>
     </div>
 
     <div class="controls">
@@ -176,85 +273,21 @@
   </main>
 
   <script>
-    // CONFIGURAÇÃO DOS MÓDULOS (Substitua apenas os links embed do Canva)
     const modulos = [
       {
         id: 0,
         titulo: "Módulo 1: Apresentação",
-        canvaUrl: "COLE_AQUI_O_LINK_EMBED_DO_CANVA_MODULO_1"
-      },
-      {
-        id: 1,
-        titulo: "Módulo 2: Introdução",
-        canvaUrl: "COLE_AQUI_O_LINK_EMBED_DO_CANVA_MODULO_2"
-      },
-      {
-        id: 2,
-        titulo: "Módulo 3: Conclusão",
-        canvaUrl: "COLE_AQUI_O_LINK_EMBED_DO_CANVA_MODULO_3"
-      }
-    ];
-
-    let currentIndex = 0;
-    let completed = JSON.parse(localStorage.getItem('curso_progresso')) || [];
-
-    function renderSidebar() {
-      const list = document.getElementById('module-list');
-      list.innerHTML = '';
-
-      modulos.forEach((mod, index) => {
-        const isDone = completed.includes(mod.id);
-        const btn = document.createElement('button');
-        btn.className = `module-btn ${index === currentIndex ? 'active' : ''} ${isDone ? 'completed' : ''}`;
-        btn.onclick = () => loadModule(index);
-        btn.innerHTML = `
-          <span>${mod.titulo}</span>
-          <span class="badge-done">OK</span>
-        `;
-        list.appendChild(btn);
-      });
-
-      const percent = Math.round((completed.length / modulos.length) * 100);
-      document.getElementById('progress-text').innerText = `${percent}%`;
-      document.getElementById('progress-fill').style.width = `${percent}%`;
-    }
-
-    function loadModule(index) {
-      currentIndex = index;
-      const mod = modulos[index];
-      document.getElementById('module-title').innerText = mod.titulo;
-      document.getElementById('canva-frame').src = mod.canvaUrl;
-
-      document.getElementById('btn-prev').disabled = index === 0;
-      document.getElementById('btn-next').style.display = index === modulos.length - 1 ? 'none' : 'inline-block';
-
-      const isDone = completed.includes(mod.id);
-      const btnComplete = document.getElementById('btn-complete');
-      btnComplete.innerText = isDone ? '✓ Concluído' : 'Marcar como concluído';
-      btnComplete.style.opacity = isDone ? '0.8' : '1';
-
-      renderSidebar();
-    }
-
-    function toggleComplete() {
-      const id = modulos[currentIndex].id;
-      if (completed.includes(id)) {
-        completed = completed.filter(item => item !== id);
-      } else {
-        completed.push(id);
-      }
-      localStorage.setItem('curso_progresso', JSON.stringify(completed));
-      loadModule(currentIndex);
-    }
-
-    function changeModule(step) {
-      const next = currentIndex + step;
-      if (next >= 0 && next < modulos.length) {
-        loadModule(next);
-      }
-    }
-
-    loadModule(0);
-  </script>
-</body>
-</html>
+        slides: [
+          {
+            titulo: "O Erro Mais Comum na Advocacia Empresarial",
+            texto: "Muitos escritórios encerram o contrato de honorários no momento em que o INPI publica o deferimento e emite o Certificado de Registro. Na prática, a concessão é apenas o início da vida jurídica da marca.",
+            itens: [
+              "<strong>O risco para o cliente:</strong> Sem acompanhamento pós-registro, o empresário amapaense pode perder a exclusividade por caducidade, nulidade administrativa ou falta de prorrogação.",
+              "<strong>A oportunidade para o advogado:</strong> Transformar um serviço pontual (depósito) em assessoria jurídica recorrente (gestão de portfólio e vigilância de RPI)."
+            ],
+            nota: "Objetivo deste curso: Capacitar a advocacia da OAB/AP para atuar estrategicamente nos 10 anos de vigência do registro e em suas renovações."
+          },
+          {
+            titulo: "Panorama do Ciclo Pós-Concessão (Lei nº 9.279/96)",
+            texto: "Após o pagamento da GRU de concessão (primeiro decênio) e a publicação na Revista da Propriedade Industrial (RPI), o titular adquire propriedade e uso exclusivo em todo o território nacional (Art. 129 da LPI).",
+            itens: [
