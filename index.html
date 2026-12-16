@@ -3,256 +3,116 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Curso OAB/AP - Gestão Pós-Registro de Marcas no INPI</title>
+  <title>Curso OAB/AP - Gestão Pós-Registro de Marcas</title>
   <style>
-    :root {
-      --oab-blue: #0f294a;
-      --oab-red: #991b1b;
-      --bg: #f1f5f9;
-      --sidebar-bg: #ffffff;
-      --text: #1e293b;
-      --border: #cbd5e1;
-      --done: #15803d;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-
-    body {
-      display: flex;
-      min-height: 100vh;
-      background-color: var(--bg);
-      color: var(--text);
-    }
-
-    aside {
-      width: 320px;
-      background: var(--sidebar-bg);
-      border-right: 1px solid var(--border);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .inst-badge {
-      display: inline-block;
-      background: var(--oab-red);
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 4px;
-      letter-spacing: 0.5px;
-      margin-bottom: 10px;
-    }
-
-    .course-header h1 { font-size: 1.2rem; color: var(--oab-blue); line-height: 1.3; margin-bottom: 8px; }
-    .course-header p { font-size: 0.85rem; color: #475569; margin-bottom: 20px; line-height: 1.4; }
-
-    .progress-box { margin-bottom: 24px; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid var(--border); }
-    .progress-label { font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; display: flex; justify-content: space-between; color: var(--oab-blue); }
-    .progress-bar { width: 100%; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
-    .progress-fill { height: 100%; background: var(--done); width: 0%; transition: width 0.3s ease; }
-
-    .module-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .module-btn {
-      width: 100%;
-      text-align: left;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #fff;
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: all 0.2s;
-    }
-    .module-btn:hover { border-color: var(--oab-blue); background: #eff6ff; }
-    .module-btn.active { background: var(--oab-blue); color: #fff; border-color: var(--oab-blue); }
-    .badge-done { font-size: 0.7rem; background: #dcfce7; color: var(--done); padding: 2px 6px; border-radius: 4px; font-weight: 700; display: none; }
-    .module-btn.completed .badge-done { display: inline-block; }
-    .module-btn.active.completed .badge-done { background: #fff; color: var(--oab-blue); }
-
-    main {
-      flex: 1;
-      padding: 24px 32px;
-      display: flex;
-      flex-direction: column;
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .topbar h2 { font-size: 1.35rem; color: var(--oab-blue); }
-
-    /* Moldura responsiva 16:9 ajustada para Google Slides */
-    .slides-wrapper {
-      position: relative;
-      width: 100%;
-      padding-top: 59%;
-      background: #0f172a;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 10px 25px rgba(15, 41, 74, 0.08);
-    }
-
-    .slides-wrapper iframe {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      border: none;
-    }
-
-    .controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 20px;
-    }
-
-    .btn {
-      padding: 10px 18px;
-      border-radius: 6px;
-      border: none;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.9rem;
-      transition: 0.2s;
-    }
+    :root { --oab-blue: #0f294a; --oab-red: #991b1b; --bg: #f1f5f9; --done: #15803d; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { display: flex; min-height: 100vh; background: var(--bg); color: #1e293b; }
+    aside { width: 310px; background: #fff; border-right: 1px solid #cbd5e1; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+    .badge { display: inline-block; background: var(--oab-red); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; }
+    h1 { font-size: 1.2rem; color: var(--oab-blue); margin-bottom: 8px; }
+    p.desc { font-size: 0.85rem; color: #475569; margin-bottom: 20px; }
+    .mod-btn { width: 100%; text-align: left; padding: 12px; margin-bottom: 8px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; font-weight: 600; transition: 0.2s; }
+    .mod-btn:hover { border-color: var(--oab-blue); background: #eff6ff; }
+    .mod-btn.active { background: var(--oab-blue); color: #fff; border-color: var(--oab-blue); }
+    main { flex: 1; padding: 24px 32px; max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; }
+    .stage { background: #fff; border-radius: 12px; border: 1px solid #cbd5e1; min-height: 450px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 8px 20px rgba(0,0,0,0.06); overflow: hidden; }
+    .stage-top { background: var(--oab-blue); color: #fff; padding: 16px 28px; display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; }
+    .stage-body { padding: 36px 44px; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+    .slide-title { font-size: 1.6rem; color: var(--oab-blue); border-left: 5px solid var(--oab-red); padding-left: 14px; font-weight: 700; }
+    .slide-block { background: #f8fafc; border-left: 4px solid var(--oab-blue); padding: 12px 16px; border-radius: 0 6px 6px 0; line-height: 1.5; white-space: pre-line; }
+    .stage-foot { background: #f8fafc; border-top: 1px solid #cbd5e1; padding: 14px 28px; display: flex; justify-content: space-between; }
+    .btn { padding: 9px 16px; border-radius: 6px; border: none; font-weight: 600; cursor: pointer; background: var(--oab-blue); color: #fff; }
     .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-    .btn-outline:hover:not(:disabled) { background: #e2e8f0; }
-    .btn-primary { background: var(--oab-blue); color: #fff; }
-    .btn-primary:hover:not(:disabled) { background: #1e40af; }
-    .btn-success { background: var(--done); color: #fff; }
-
-    @media (max-width: 768px) {
-      body { flex-direction: column; }
-      aside { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
-    }
+    @media (max-width: 768px) { body { flex-direction: column; } aside { width: 100%; } }
   </style>
 </head>
 <body>
-
   <aside>
     <div>
-      <div class="course-header">
-        <span class="inst-badge">CAPACITAÇÃO ADVOCACIA • OAB/AP</span>
-        <h1>Etapas Posteriores ao Registro de Marca no INPI</h1>
-        <p>Prática jurídica de manutenção, vigilância, contratos e defesa de ativos marcários para advogados do Amapá.</p>
-      </div>
-
-      <div class="progress-box">
-        <div class="progress-label">
-          <span>Progresso do Curso</span>
-          <span id="progress-text">0%</span>
-        </div>
-        <div class="progress-bar">
-          <div class="progress-fill" id="progress-fill"></div>
-        </div>
-      </div>
-
-      <ul class="module-list" id="module-list">
-        <li><button class="module-btn active" id="btn-mod-0" onclick="loadModule(0)"><span>Módulo 1: Apresentação</span><span class="badge-done">OK</span></button></li>
-        <li><button class="module-btn" id="btn-mod-1" onclick="loadModule(1)"><span>Módulo 2: Gestão e Manutenção</span><span class="badge-done">OK</span></button></li>
-        <li><button class="module-btn" id="btn-mod-2" onclick="loadModule(2)"><span>Módulo 3: Conclusão e Defesa</span><span class="badge-done">OK</span></button></li>
-      </ul>
+      <span class="badge">CAPACITAÇÃO ADVOCACIA • OAB/AP</span>
+      <h1>Etapas Posteriores ao Registro de Marca</h1>
+      <p class="desc">Conteúdo sincronizado com o Google Drive sem uso de iframe.</p>
+      <div id="menu">Conectando ao Google Drive...</div>
     </div>
-
-    <div style="font-size: 0.75rem; color: #64748b; margin-top: 24px; line-height: 1.4;">
-      Base legal: Lei nº 9.279/1996 (LPI) e Manual de Marcas do INPI.<br>
-      Navegue pelos slides usando a barra inferior da apresentação.
-    </div>
+    <small style="color:#64748b;">Lei nº 9.279/1996 • INPI</small>
   </aside>
 
   <main>
-    <div class="topbar">
-      <h2 id="module-title">Módulo 1: Apresentação</h2>
-      <button class="btn btn-success" id="btn-complete" onclick="toggleComplete()">✓ Marcar como concluído</button>
-    </div>
-
-    <div class="slides-wrapper">
-      <iframe id="slides-frame" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
-    </div>
-
-    <div class="controls">
-      <button class="btn btn-outline" id="btn-prev" onclick="changeModule(-1)">← Módulo Anterior</button>
-      <button class="btn btn-primary" id="btn-next" onclick="changeModule(1)">Próximo Módulo →</button>
+    <div class="stage">
+      <div class="stage-top">
+        <span id="mod-label">AGUARDANDO DADOS...</span>
+        <span id="slide-counter">-</span>
+      </div>
+      <div class="stage-body" id="slide-body">
+        <p>Carregando apresentações diretamente do Google Slides...</p>
+      </div>
+      <div class="stage-foot">
+        <button class="btn" id="btn-prev" onclick="navSlide(-1)" disabled>◀ Anterior</button>
+        <button class="btn" id="btn-next" onclick="navSlide(1)" disabled>Próximo ▶</button>
+      </div>
     </div>
   </main>
 
   <script>
-    const titulos = new Array(
-      "Módulo 1: Apresentação",
-      "Módulo 2: Gestão e Manutenção",
-      "Módulo 3: Conclusão e Defesa"
-    );
+    const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbxZIKy4RyK0rEAKgdi7K46TwCKz0U7SbvyafyJv0R-TRCx0pR6-ZY-YuR1b-nzJR0ez8A/exec";
 
-    const linksGoogleSlides = new Array(
-      "https://docs.google.com/presentation/d/e/2PACX-1vTReqaCLOtmqyA8iofwc27OCEiXw3eMgXKsFbli2w40G7_QxQRIQpc2nskUlPm1CDlDbq570eTKygUO/pubembed?start=false&loop=false&delayms=3000" frameborder="0" width="1280" height="749" allowfullscreen="true"",
-      "COLE_AQUI_O_LINK_DO_GOOGLE_SLIDES_MODULO_2",
-      "COLE_AQUI_O_LINK_DO_GOOGLE_SLIDES_MODULO_3"
-    );
+    let curso = new Array();
+    let mIdx = 0;
+    let sIdx = 0;
 
-    let currentIndex = 0;
-    let completed = new Array();
+    fetch(URL_APPS_SCRIPT)
+      .then(function(res) { return res.json(); })
+      .then(function(dados) {
+        curso = dados;
+        renderMenu();
+        renderSlide();
+      })
+      .catch(function(err) {
+        document.getElementById("slide-body").innerHTML = "<p style='color:#991b1b;'>Erro ao conectar com o Google Apps Script. Verifique se a implantação está publicada como 'Qualquer pessoa'.</p>";
+      });
 
-    function updateProgressUI() {
-      for (let i = 0; i < 3; i++) {
-        const btn = document.getElementById("btn-mod-" + i);
-        btn.classList.toggle("active", i === currentIndex);
-        btn.classList.toggle("completed", completed.includes(i));
-      }
-      const percent = Math.round((completed.length / 3) * 100);
-      document.getElementById("progress-text").innerText = percent + "%";
-      document.getElementById("progress-fill").style.width = percent + "%";
+    function renderMenu() {
+      const menu = document.getElementById("menu");
+      menu.innerHTML = "";
+      curso.forEach(function(m, i) {
+        const b = document.createElement("button");
+        b.className = "mod-btn" + (i === mIdx ? " active" : "");
+        b.innerText = m.titulo;
+        b.onclick = function() { mIdx = i; sIdx = 0; renderMenu(); renderSlide(); };
+        menu.appendChild(b);
+      });
     }
 
-    function loadModule(index) {
-      currentIndex = index;
-      document.getElementById("module-title").innerText = titulos.at(index);
-      document.getElementById("slides-frame").src = linksGoogleSlides.at(index);
+    function renderSlide() {
+      const mod = curso.at(mIdx);
+      const textos = mod.slides.at(sIdx) || new Array();
+      document.getElementById("mod-label").innerText = mod.titulo.toUpperCase();
+      document.getElementById("slide-counter").innerText = "Slide " + (sIdx + 1) + " de " + mod.slides.length;
 
-      document.getElementById("btn-prev").disabled = (index === 0);
-      document.getElementById("btn-next").style.display = (index === 2) ? "none" : "inline-block";
+      const body = document.getElementById("slide-body");
+      body.innerHTML = "";
 
-      const isDone = completed.includes(index);
-      document.getElementById("btn-complete").innerText = isDone ? "✓ Concluído" : "✓ Marcar como concluído";
+      textos.forEach(function(txt, idx) {
+        const div = document.createElement("div");
+        div.className = idx === 0 ? "slide-title" : "slide-block";
+        div.innerText = txt;
+        body.appendChild(div);
+      });
 
-      updateProgressUI();
+      document.getElementById("btn-prev").disabled = (sIdx === 0);
+      document.getElementById("btn-next").disabled = (sIdx >= mod.slides.length - 1);
     }
 
-    function toggleComplete() {
-      if (completed.includes(currentIndex)) {
-        completed = completed.filter(function(item) { return item !== currentIndex; });
-      } else {
-        completed.push(currentIndex);
-      }
-      updateProgressUI();
+    function navSlide(step) {
+      sIdx += step;
+      renderSlide();
     }
 
-    function changeModule(step) {
-      const next = currentIndex + step;
-      if (next >= 0 && next < 3) {
-        loadModule(next);
-      }
-    }
-
-    loadModule(0);
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "ArrowRight" && !document.getElementById("btn-next").disabled) navSlide(1);
+      if (e.key === "ArrowLeft" && !document.getElementById("btn-prev").disabled) navSlide(-1);
+    });
   </script>
 </body>
 </html>
-
