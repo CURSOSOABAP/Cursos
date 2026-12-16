@@ -3,116 +3,330 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Curso OAB/AP - Gestão Pós-Registro de Marcas</title>
+  <title>Curso OAB/AP - Gestão Pós-Registro de Marcas no INPI</title>
   <style>
-    :root { --oab-blue: #0f294a; --oab-red: #991b1b; --bg: #f1f5f9; --done: #15803d; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { display: flex; min-height: 100vh; background: var(--bg); color: #1e293b; }
-    aside { width: 310px; background: #fff; border-right: 1px solid #cbd5e1; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
-    .badge { display: inline-block; background: var(--oab-red); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; }
-    h1 { font-size: 1.2rem; color: var(--oab-blue); margin-bottom: 8px; }
-    p.desc { font-size: 0.85rem; color: #475569; margin-bottom: 20px; }
-    .mod-btn { width: 100%; text-align: left; padding: 12px; margin-bottom: 8px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; font-weight: 600; transition: 0.2s; }
+    :root {
+      --oab-blue: #0f294a;
+      --oab-blue-light: #1e40af;
+      --oab-red: #991b1b;
+      --gold: #b45309;
+      --bg: #f1f5f9;
+      --sidebar-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --done: #15803d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    aside {
+      width: 320px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--oab-red);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .course-header h1 { font-size: 1.22rem; color: var(--oab-blue); line-height: 1.3; margin-bottom: 8px; }
+    .course-header p { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; line-height: 1.45; }
+
+    .progress-box { margin-bottom: 20px; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid var(--border); }
+    .progress-label { font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; display: flex; justify-content: space-between; color: var(--oab-blue); }
+    .progress-bar { width: 100%; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--done); width: 0%; transition: width 0.3s ease; }
+
+    .module-list { display: flex; flex-direction: column; gap: 10px; }
+    .mod-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s;
+    }
     .mod-btn:hover { border-color: var(--oab-blue); background: #eff6ff; }
     .mod-btn.active { background: var(--oab-blue); color: #fff; border-color: var(--oab-blue); }
-    main { flex: 1; padding: 24px 32px; max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; }
-    .stage { background: #fff; border-radius: 12px; border: 1px solid #cbd5e1; min-height: 450px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 8px 20px rgba(0,0,0,0.06); overflow: hidden; }
-    .stage-top { background: var(--oab-blue); color: #fff; padding: 16px 28px; display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; }
-    .stage-body { padding: 36px 44px; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
-    .slide-title { font-size: 1.6rem; color: var(--oab-blue); border-left: 5px solid var(--oab-red); padding-left: 14px; font-weight: 700; }
-    .slide-block { background: #f8fafc; border-left: 4px solid var(--oab-blue); padding: 12px 16px; border-radius: 0 6px 6px 0; line-height: 1.5; white-space: pre-line; }
-    .stage-foot { background: #f8fafc; border-top: 1px solid #cbd5e1; padding: 14px 28px; display: flex; justify-content: space-between; }
-    .btn { padding: 9px 16px; border-radius: 6px; border: none; font-weight: 600; cursor: pointer; background: var(--oab-blue); color: #fff; }
+    .badge-done { font-size: 0.68rem; background: #dcfce7; color: var(--done); padding: 2px 6px; border-radius: 4px; font-weight: 700; display: none; }
+    .mod-btn.completed .badge-done { display: inline-block; }
+    .mod-btn.active.completed .badge-done { background: #fff; color: var(--oab-blue); }
+
+    main {
+      flex: 1;
+      padding: 24px 32px;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar h2 { font-size: 1.3rem; color: var(--oab-blue); }
+
+    .stage {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 25px rgba(15, 41, 74, 0.08);
+      overflow: hidden;
+    }
+
+    .stage-top {
+      background: linear-gradient(90deg, var(--oab-blue) 0%, var(--oab-blue-light) 100%);
+      color: #fff;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .slide-counter {
+      background: rgba(255,255,255,0.18);
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+
+    .stage-body {
+      padding: 32px 40px;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .stage-body.full-width {
+      grid-template-columns: 1fr;
+    }
+
+    .slide-title {
+      font-size: 1.55rem;
+      color: var(--oab-blue);
+      border-left: 5px solid var(--oab-red);
+      padding-left: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+
+    .slide-lead {
+      font-size: 1rem;
+      color: #334155;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .slide-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slide-card {
+      background: #f8fafc;
+      border-left: 4px solid var(--oab-blue);
+      padding: 12px 15px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .slide-card strong { color: var(--oab-blue); }
+
+    .legal-alert {
+      margin-top: 14px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #78350f;
+      line-height: 1.45;
+    }
+
+    .visual-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .visual-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    /* Ferramenta Interativa: Calculadora de Prazos */
+    .calc-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .calc-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+    .calc-row input { padding: 8px 12px; border: 1px solid #94a3b8; border-radius: 6px; font-size: 0.9rem; }
+    .calc-result { margin-top: 12px; font-size: 0.9rem; line-height: 1.6; color: var(--oab-blue); }
+
+    /* Checklist Interativo */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      font-size: 0.93rem;
+      line-height: 1.45;
+    }
+    .check-item input { margin-top: 4px; width: 16px; height: 16px; accent-color: var(--done); cursor: pointer; }
+
+    .stage-foot {
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    .btn {
+      padding: 9px 16px;
+      border-radius: 6px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: 0.2s;
+    }
     .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    @media (max-width: 768px) { body { flex-direction: column; } aside { width: 100%; } }
+    .btn-primary { background: var(--oab-blue); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--oab-blue-light); }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover:not(:disabled) { background: #e2e8f0; }
+    .btn-success { background: var(--done); color: #fff; }
+
+    @media (max-width: 900px) {
+      body { flex-direction: column; }
+      aside { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+      .stage-body { grid-template-columns: 1fr; padding: 24px 20px; }
+    }
   </style>
 </head>
 <body>
+
   <aside>
     <div>
-      <span class="badge">CAPACITAÇÃO ADVOCACIA • OAB/AP</span>
-      <h1>Etapas Posteriores ao Registro de Marca</h1>
-      <p class="desc">Conteúdo sincronizado com o Google Drive sem uso de iframe.</p>
-      <div id="menu">Conectando ao Google Drive...</div>
+      <div class="course-header">
+        <span class="badge">CAPACITAÇÃO ADVOCACIA • OAB/AP</span>
+        <h1>Etapas Posteriores ao Registro de Marca no INPI</h1>
+        <p>Guia prático e interativo de manutenção, vigilância, contratos e defesa de ativos marcários para advogados do Amapá.</p>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-label">
+          <span>Progresso do Curso</span>
+          <span id="progress-text">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="module-list" id="menu"></div>
     </div>
-    <small style="color:#64748b;">Lei nº 9.279/1996 • INPI</small>
+
+    <div style="font-size: 0.75rem; color: #64748b; margin-top: 24px; line-height: 1.45;">
+      <strong>Base Legal:</strong> Lei nº 9.279/1996 (LPI) e Manual de Marcas do INPI.<br>
+      Dica: Use as setas <strong>←</strong> e <strong>→</strong> do teclado para avançar os slides.
+    </div>
   </aside>
 
   <main>
+    <div class="topbar">
+      <h2 id="module-title">Módulo 1: Apresentação e Ciclo Pós-Concessão</h2>
+      <button class="btn btn-success" id="btn-complete" onclick="toggleComplete()">✓ Marcar módulo como concluído</button>
+    </div>
+
     <div class="stage">
       <div class="stage-top">
-        <span id="mod-label">AGUARDANDO DADOS...</span>
-        <span id="slide-counter">-</span>
+        <span id="mod-label">MÓDULO 1</span>
+        <span class="slide-counter" id="slide-counter">Slide 1 de 4</span>
       </div>
-      <div class="stage-body" id="slide-body">
-        <p>Carregando apresentações diretamente do Google Slides...</p>
-      </div>
+
+      <div class="stage-body" id="slide-body"></div>
+
       <div class="stage-foot">
-        <button class="btn" id="btn-prev" onclick="navSlide(-1)" disabled>◀ Anterior</button>
-        <button class="btn" id="btn-next" onclick="navSlide(1)" disabled>Próximo ▶</button>
+        <button class="btn btn-outline" id="btn-prev" onclick="navSlide(-1)">◀ Slide Anterior</button>
+        <span style="font-size: 0.8rem; color: #64748b;">Material Interativo • ESA-AP / OAB-AP</span>
+        <button class="btn btn-primary" id="btn-next" onclick="navSlide(1)">Próximo Slide ▶</button>
       </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-outline" id="btn-mod-prev" onclick="navModule(-1)">← Módulo Anterior</button>
+      <button class="btn btn-primary" id="btn-mod-next" onclick="navModule(1)">Próximo Módulo →</button>
     </div>
   </main>
 
   <script>
-    const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbxZIKy4RyK0rEAKgdi7K46TwCKz0U7SbvyafyJv0R-TRCx0pR6-ZY-YuR1b-nzJR0ez8A/exec";
-
-    let curso = new Array();
-    let mIdx = 0;
-    let sIdx = 0;
-
-    fetch(URL_APPS_SCRIPT)
-      .then(function(res) { return res.json(); })
-      .then(function(dados) {
-        curso = dados;
-        renderMenu();
-        renderSlide();
-      })
-      .catch(function(err) {
-        document.getElementById("slide-body").innerHTML = "<p style='color:#991b1b;'>Erro ao conectar com o Google Apps Script. Verifique se a implantação está publicada como 'Qualquer pessoa'.</p>";
-      });
-
-    function renderMenu() {
-      const menu = document.getElementById("menu");
-      menu.innerHTML = "";
-      curso.forEach(function(m, i) {
-        const b = document.createElement("button");
-        b.className = "mod-btn" + (i === mIdx ? " active" : "");
-        b.innerText = m.titulo;
-        b.onclick = function() { mIdx = i; sIdx = 0; renderMenu(); renderSlide(); };
-        menu.appendChild(b);
-      });
-    }
-
-    function renderSlide() {
-      const mod = curso.at(mIdx);
-      const textos = mod.slides.at(sIdx) || new Array();
-      document.getElementById("mod-label").innerText = mod.titulo.toUpperCase();
-      document.getElementById("slide-counter").innerText = "Slide " + (sIdx + 1) + " de " + mod.slides.length;
-
-      const body = document.getElementById("slide-body");
-      body.innerHTML = "";
-
-      textos.forEach(function(txt, idx) {
-        const div = document.createElement("div");
-        div.className = idx === 0 ? "slide-title" : "slide-block";
-        div.innerText = txt;
-        body.appendChild(div);
-      });
-
-      document.getElementById("btn-prev").disabled = (sIdx === 0);
-      document.getElementById("btn-next").disabled = (sIdx >= mod.slides.length - 1);
-    }
-
-    function navSlide(step) {
-      sIdx += step;
-      renderSlide();
-    }
-
-    document.addEventListener("keydown", function(e) {
-      if (e.key === "ArrowRight" && !document.getElementById("btn-next").disabled) navSlide(1);
-      if (e.key === "ArrowLeft" && !document.getElementById("btn-prev").disabled) navSlide(-1);
-    });
-  </script>
-</body>
-</html>
